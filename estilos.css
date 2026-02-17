@@ -1,4 +1,10 @@
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; }
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    /* Verde lima opaco/pastel para no cansar la vista */
+    background-color: #e8f5e9; 
+    margin: 0;
+    padding: 20px;
+}
 
 .contenedor-grid {
     display: grid;
@@ -6,22 +12,20 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-
     gap: 15px;
     padding: 20px;
     max-width: 900px;
-    margin: 40px auto;
+    margin: 20px auto;
 }
 
 .tarjeta {
     border-radius: 8px;
     padding: 25px;
     text-align: center;
-    border: 2px solid #ffffff;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    /* Fondo blanco semi-transparente para que resalten sobre el verde */
+    border: 2px solid rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     color: #444;
 }
 
-.tarjeta h2 { margin: 0; font-size: 1.4rem; font-weight: bold; }
-.tarjeta p { margin: 10px 0; font-size: 0.95rem; }
-
-/* Colores de las tarjetas */
+/* Colores de las tarjetas (manteniendo la armonía) */
 .celeste { background-color: #b3e5fc; }
 .amarillo { background-color: #fff9c4; }
 .naranja { background-color: #ffe0b2; }

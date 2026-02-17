@@ -3,61 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorio de Eventos JavaScript</title>
-    <link rel="stylesheet" href="estilos.css">
+    <title>Laboratorio Jhoan Ortega - Progra IV</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            /* Verde lima opaco/suave */
+            background-color: #e8f5e9; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .contenedor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .tarjeta:hover { transform: translateY(-5px); }
+        .tarjeta h2 { margin: 0; font-size: 1.3rem; color: #333; }
+        .tarjeta p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+
+        /* Colores de las tarjetas */
+        .celeste { background-color: #b3e5fc; }
+        .amarillo { background-color: #fff9c4; }
+        .naranja { background-color: #ffe0b2; }
+        .verde { background-color: #c8e6c9; }
+        .morado { background-color: #d1c4e9; }
+        .coral { background-color: #ffccbc; }
+        .lila { background-color: #f8bbd0; }
+        .rosa { background-color: #f48fb1; }
+
+        input, select, button { padding: 6px; border-radius: 4px; border: 1px solid #ccc; width: 80%; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.05);
+            color: #555;
+            font-weight: bold;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
+
     <div class="contenedor-grid">
-        <div class="tarjeta celeste" id="tarjeta-click">
+        <div class="tarjeta celeste" id="t-click">
             <h2>EVENTO AQUÍ</h2>
-            <p>¡Hazme clic! (evento click)</p>
+            <p>¡Hazme clic! (click)</p>
         </div>
-
-        <div class="tarjeta amarillo" id="tarjeta-hover">
+        <div class="tarjeta amarillo" id="t-hover">
             <h2>EVENTO AQUÍ</h2>
-            <p>Pasa el ratón (evento mouseenter)</p>
+            <p>Pasa el ratón (mouseenter)</p>
         </div>
-
-        <div class="tarjeta naranja" id="tarjeta-dobleclick">
+        <div class="tarjeta naranja" id="t-doble">
             <h2>EVENTO AQUÍ</h2>
-            <p>Doble clic aquí (evento dblclick)</p>
+            <p>Doble clic (dblclick)</p>
         </div>
-
-        <div class="tarjeta verde" id="tarjeta-teclado">
+        <div class="tarjeta verde">
             <h2>EVENTO AQUÍ</h2>
-            <p>Escribe aquí (evento keydown)</p>
-            <input type="text" id="input-tecla" placeholder="Escribe algo...">
+            <p>Escribe aquí (keydown)</p>
+            <input type="text" id="i-tecla" placeholder="Escribe algo...">
         </div>
-
-        <div class="tarjeta morado" id="tarjeta-foco">
+        <div class="tarjeta morado">
             <h2>EVENTO AQUÍ</h2>
-            <p>Entra al campo (evento focus)</p>
-            <input type="text" id="input-foco">
+            <p>Entra al campo (focus)</p>
+            <input type="text" id="i-foco">
         </div>
-
-        <div class="tarjeta coral" id="tarjeta-blur">
+        <div class="tarjeta coral">
             <h2>EVENTO AQUÍ</h2>
-            <p>Sal del campo (evento blur)</p>
-            <input type="text" id="input-blur">
+            <p>Sal del campo (blur)</p>
+            <input type="text" id="i-blur">
         </div>
-
-        <div class="tarjeta lila" id="tarjeta-enviar">
+        <div class="tarjeta lila">
             <h2>EVENTO AQUÍ</h2>
-            <form id="mi-formulario">
-                <p>Enviar (evento submit)</p>
-                <button type="submit">Enviar Formulario</button>
+            <form id="f-ejemplo">
+                <p>Enviar (submit)</p>
+                <button type="submit">Enviar</button>
             </form>
         </div>
-
-        <div class="tarjeta rosa" id="tarjeta-cambio">
+        <div class="tarjeta rosa">
             <h2>EVENTO AQUÍ</h2>
-            <p>Cambia el valor (evento change)</p>
-            <select id="mi-seleccion">
-                <option value="Opción 1">Opción 1</option>
-                <option value="Opción 2">Opción 2</option>
+            <p>Cambia opción (change)</p>
+            <select id="s-cambio">
+                <option value="A">Opción A</option>
+                <option value="B">Opción B</option>
             </select>
         </div>
     </div>
-    <script src="scripts.js"></script>
+
+    <footer>
+        © Jhoan Ortega Progra IV 2026
+    </footer>
+
+    <script>
+        // Listeners
+        document.getElementById("t-click").addEventListener("click", () => alert("¡Clic!"));
+        document.getElementById("t-hover").addEventListener("mouseenter", function() { this.style.opacity = "0.7"; });
+        document.getElementById("t-hover").addEventListener("mouseleave", function() { this.style.opacity = "1"; });
+        document.getElementById("t-doble").addEventListener("dblclick", () => alert("Doble clic"));
+        document.getElementById("i-tecla").addEventListener("keydown", (e) => console.log("Tecla: " + e.key));
+        document.getElementById("i-foco").addEventListener("focus", (e) => e.target.style.outline = "2px solid blue");
+        document.getElementById("i-blur").addEventListener("blur", () => console.log("Perdió el foco"));
+        document.getElementById("f-ejemplo").addEventListener("submit", (e) => { e.preventDefault(); alert("Enviado"); });
+        document.getElementById("s-cambio").addEventListener("change", (e) => alert("Valor: " + e.target.value));
+    </script>
 </body>
 </html>
