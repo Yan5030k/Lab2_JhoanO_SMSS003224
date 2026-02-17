@@ -7,8 +7,7 @@
     <style>
         body { 
             font-family: 'Segoe UI', sans-serif; 
-            /* Verde lima opaco/suave */
-            background-color: #e8f5e9; 
+            background-color: #e8f5e9; /* Verde lima opaco */
             margin: 0;
             display: flex;
             flex-direction: column;
@@ -28,35 +27,25 @@
             border-radius: 12px;
             padding: 25px;
             text-align: center;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
-        .tarjeta:hover { transform: translateY(-5px); }
-        .tarjeta h2 { margin: 0; font-size: 1.3rem; color: #333; }
-        .tarjeta p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+        .tarjeta h2 { margin: 0; font-size: 1.3rem; }
+        .tarjeta p { font-size: 0.95rem; margin: 10px 0; font-weight: 500; }
 
-        /* Colores de las tarjetas */
-        .celeste { background-color: #b3e5fc; }
-        .amarillo { background-color: #fff9c4; }
-        .naranja { background-color: #ffe0b2; }
-        .verde { background-color: #c8e6c9; }
-        .morado { background-color: #d1c4e9; }
-        .coral { background-color: #ffccbc; }
-        .lila { background-color: #f8bbd0; }
-        .rosa { background-color: #f48fb1; }
+        /* Colores */
+        .celeste { background-color: #add8e6; }
+        .amarillo { background-color: #fdfd96; }
+        .naranja { background-color: #ffcc99; }
+        .verde { background-color: #b2e2d2; }
+        .morado { background-color: #c5c5ef; }
+        .coral { background-color: #ffb3a7; }
+        .lila { background-color: #e0bbe4; }
+        .rosa { background-color: #fbc4c4; }
 
-        input, select, button { padding: 6px; border-radius: 4px; border: 1px solid #ccc; width: 80%; }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.05);
-            color: #555;
-            font-weight: bold;
-            margin-top: auto;
-        }
+        input, select, button { padding: 8px; width: 90%; border-radius: 5px; border: 1px solid #ccc; }
+        footer { text-align: center; padding: 20px; color: #555; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -66,42 +55,49 @@
             <h2>EVENTO AQUÍ</h2>
             <p>¡Hazme clic! (click)</p>
         </div>
+
         <div class="tarjeta amarillo" id="t-hover">
             <h2>EVENTO AQUÍ</h2>
-            <p>Pasa el ratón (mouseenter)</p>
+            <p id="txt-hover">Pasa el ratón (mouseenter)</p>
         </div>
+
         <div class="tarjeta naranja" id="t-doble">
             <h2>EVENTO AQUÍ</h2>
             <p>Doble clic (dblclick)</p>
         </div>
+
         <div class="tarjeta verde">
             <h2>EVENTO AQUÍ</h2>
-            <p>Escribe aquí (keydown)</p>
-            <input type="text" id="i-tecla" placeholder="Escribe algo...">
+            <p>Escribe algo (keydown)</p>
+            <input type="text" id="i-tecla" placeholder="Mira la consola...">
         </div>
+
         <div class="tarjeta morado">
             <h2>EVENTO AQUÍ</h2>
             <p>Entra al campo (focus)</p>
             <input type="text" id="i-foco">
         </div>
+
         <div class="tarjeta coral">
-            <h2>EVENTO AQUÍ</h2>
+            <h2>EVENTO AQU_Í</h2>
             <p>Sal del campo (blur)</p>
             <input type="text" id="i-blur">
         </div>
+
         <div class="tarjeta lila">
             <h2>EVENTO AQUÍ</h2>
             <form id="f-ejemplo">
-                <p>Enviar (submit)</p>
+                <p>Enviar formulario (submit)</p>
                 <button type="submit">Enviar</button>
             </form>
         </div>
+
         <div class="tarjeta rosa">
             <h2>EVENTO AQUÍ</h2>
             <p>Cambia opción (change)</p>
             <select id="s-cambio">
-                <option value="A">Opción A</option>
-                <option value="B">Opción B</option>
+                <option value="Uno">Opción 1</option>
+                <option value="Dos">Opción 2</option>
             </select>
         </div>
     </div>
@@ -111,16 +107,51 @@
     </footer>
 
     <script>
-        // Listeners
-        document.getElementById("t-click").addEventListener("click", () => alert("¡Clic!"));
-        document.getElementById("t-hover").addEventListener("mouseenter", function() { this.style.opacity = "0.7"; });
-        document.getElementById("t-hover").addEventListener("mouseleave", function() { this.style.opacity = "1"; });
-        document.getElementById("t-doble").addEventListener("dblclick", () => alert("Doble clic"));
-        document.getElementById("i-tecla").addEventListener("keydown", (e) => console.log("Tecla: " + e.key));
-        document.getElementById("i-foco").addEventListener("focus", (e) => e.target.style.outline = "2px solid blue");
-        document.getElementById("i-blur").addEventListener("blur", () => console.log("Perdió el foco"));
-        document.getElementById("f-ejemplo").addEventListener("submit", (e) => { e.preventDefault(); alert("Enviado"); });
-        document.getElementById("s-cambio").addEventListener("change", (e) => alert("Valor: " + e.target.value));
+        // 1. Click: Alerta visual
+        document.getElementById("t-click").addEventListener("click", () => alert("¡Evento Click funcionando!"));
+
+        // 2. Mouseenter/Leave: Cambio de texto (Corregido)
+        const tarjetaHover = document.getElementById("t-hover");
+        const textoHover = document.getElementById("txt-hover");
+        tarjetaHover.addEventListener("mouseenter", () => {
+            textoHover.innerText = "¡El ratón está adentro!";
+            tarjetaHover.style.backgroundColor = "#ffff00";
+        });
+        tarjetaHover.addEventListener("mouseleave", () => {
+            textoHover.innerText = "Pasa el ratón (mouseenter)";
+            tarjetaHover.style.backgroundColor = "#fdfd96";
+        });
+
+        // 3. Double Click: Alerta
+        document.getElementById("t-doble").addEventListener("dblclick", () => alert("¡Doble clic detectado!"));
+
+        // 4. Keydown: Registro en consola
+        document.getElementById("i-tecla").addEventListener("keydown", (e) => {
+            console.log("Tecla presionada: " + e.key);
+        });
+
+        // 5. Focus: Cambio de estilo visual
+        const inputFoco = document.getElementById("i-foco");
+        inputFoco.addEventListener("focus", () => {
+            inputFoco.style.border = "3px solid purple";
+            inputFoco.style.backgroundColor = "#f3e5f5";
+        });
+
+        // 6. Blur: Alerta al salir
+        document.getElementById("i-blur").addEventListener("blur", () => {
+            console.log("El usuario salió del input (Evento Blur)");
+        });
+
+        // 7. Submit: Prevenir recarga
+        document.getElementById("f-ejemplo").addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("Formulario capturado con éxito");
+        });
+
+        // 8. Change: Detectar cambio en select
+        document.getElementById("s-cambio").addEventListener("change", (e) => {
+            alert("Cambiaste a: " + e.target.value);
+        });
     </script>
 </body>
 </html>
