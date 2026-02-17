@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Eventos JavaScript</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor-grid">
+        <div class="tarjeta celeste" id="tarjeta-click">
+            <h2>EVENTO AQUÍ</h2>
+            <p>¡Hazme clic! (evento click)</p>
+        </div>
+
+        <div class="tarjeta amarillo" id="tarjeta-hover">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Pasa el ratón (evento mouseenter)</p>
+        </div>
+
+        <div class="tarjeta naranja" id="tarjeta-dobleclick">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Doble clic aquí (evento dblclick)</p>
+        </div>
+
+        <div class="tarjeta verde" id="tarjeta-teclado">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Escribe aquí (evento keydown)</p>
+            <input type="text" id="input-tecla" placeholder="Escribe algo...">
+        </div>
+
+        <div class="tarjeta morado" id="tarjeta-foco">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Entra al campo (evento focus)</p>
+            <input type="text" id="input-foco">
+        </div>
+
+        <div class="tarjeta coral" id="tarjeta-blur">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Sal del campo (evento blur)</p>
+            <input type="text" id="input-blur">
+        </div>
+
+        <div class="tarjeta lila" id="tarjeta-enviar">
+            <h2>EVENTO AQUÍ</h2>
+            <form id="mi-formulario">
+                <p>Enviar (evento submit)</p>
+                <button type="submit">Enviar Formulario</button>
+            </form>
+        </div>
+
+        <div class="tarjeta rosa" id="tarjeta-cambio">
+            <h2>EVENTO AQUÍ</h2>
+            <p>Cambia el valor (evento change)</p>
+            <select id="mi-seleccion">
+                <option value="Opción 1">Opción 1</option>
+                <option value="Opción 2">Opción 2</option>
+            </select>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>
